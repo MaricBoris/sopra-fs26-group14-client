@@ -58,11 +58,6 @@ export default function UserStatsPage() {
       ? ((stats.gamesWon / stats.gamesPlayed) * 100).toFixed(1)
       : "0.0";
 
-  const suddenDeathRate =
-    stats && stats.suddenDeathEntries > 0
-      ? ((stats.suddenDeathWins / stats.suddenDeathEntries) * 100).toFixed(1)
-      : "0.0";
-
   const topGenre =
     stats && Object.keys(stats.winsByGenre ?? {}).length > 0
       ? Object.entries(stats.winsByGenre).sort((a, b) => b[1] - a[1])[0][0]
@@ -146,14 +141,7 @@ export default function UserStatsPage() {
               <StatCard label="UNANIMOUS WINS" value={stats.unanimousWins} />
             </div>
 
-            <div className="stats-section-label">SUDDEN DEATH</div>
-            <div className="stats-grid rows-2">
-              <StatCard label="ENTRIES" value={stats.suddenDeathEntries} />
-              <StatCard label="WINS" value={stats.suddenDeathWins} />
-              <StatCard label="SURVIVAL RATE" value={`${suddenDeathRate}%`} />
-            </div>
-
-            <div className="stats-section-label">LITERARY</div>
+<div className="stats-section-label">LITERARY</div>
             <div className={`stats-grid ${topGenre ? "rows-2" : "rows-1"}`}>
               <StatCard label="WORDS WRITTEN" value={stats.totalWordsWritten.toLocaleString()} wide />
               {topGenre && <StatCard label="TOP GENRE" value={topGenre} wide />}
@@ -233,7 +221,7 @@ export default function UserStatsPage() {
         }
         .stats-title {
           font-family: var(--font-display);
-          font-size: clamp(17px, 3vh, 46px);
+          font-size: clamp(28px, 4.4vh, 44px);
           letter-spacing: clamp(2px, 0.5vh, 8px);
           color: var(--gold-warm);
           text-shadow: 0 0 24px rgba(232, 216, 150, 0.55), 0 0 8px rgba(0, 0, 0, 0.8);
@@ -261,7 +249,7 @@ export default function UserStatsPage() {
         }
         .stats-section-label {
           font-family: var(--font-cinzel), serif;
-          font-size: clamp(8px, 1.1vh, 13px);
+          font-size: clamp(10px, 1.3vh, 16px);
           letter-spacing: 0.25em;
           opacity: 0.7;
           align-self: flex-start;
@@ -273,7 +261,7 @@ export default function UserStatsPage() {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
           grid-auto-rows: 1fr;
-          gap: clamp(3px, 0.5vh, 10px);
+          gap: clamp(10px, 1.8vh, 28px);
           width: 100%;
           min-height: 0;
         }
@@ -296,13 +284,13 @@ export default function UserStatsPage() {
         .stats-card.accent { border-color: rgba(255,200,80,0.5); }
         .stats-card-label {
           font-family: var(--font-cinzel), serif;
-          font-size: clamp(10px, 1.2vh, 14px);
+          font-size: clamp(11px, 1.3vh, 15px);
           letter-spacing: 0.18em;
           opacity: 0.5;
         }
         .stats-card-value {
           font-family: var(--font-cinzel), serif;
-          font-size: clamp(19px, 2.8vh, 37px);
+          font-size: clamp(21px, 3.1vh, 41px);
           font-weight: 700;
           line-height: 1;
         }
@@ -381,9 +369,9 @@ export default function UserStatsPage() {
           align-items: center;
           gap: clamp(3px, 0.5vh, 1rem);
           background: transparent;
-          border: 1px solid rgba(212, 175, 93, 0.55);
+          border: 1px solid transparent;
           border-radius: 10px;
-          box-shadow: 0 0 18px rgba(212, 175, 93, 0.15);
+          box-shadow: none;
           padding: clamp(8px, 1vh, 1.5rem) clamp(8px, 1vh, 1.2rem);
           overflow-y: auto;
         }
