@@ -132,8 +132,9 @@ const Login: React.FC = () => {
   }, [viewedUserId, token, apiService, clearId, clearToken, router]);
 
   // 📝 stats derived from stories relative to the viewed user's username
+  const judgedGames = stories.filter(s => s.judgeUsernames?.includes(users?.username ?? "")).length;
   const wins = stories.filter(s => s.winnerUsername === users?.username).length;
-  const totalGames = stories.length;
+  const totalGames = stories.length - judgedGames;
   const winRate = totalGames > 0 ? Math.round((wins / totalGames) * 100) : 0;
 
   // 📝 table columns — opponent/genre/outcome resolved relative to viewed user
@@ -155,8 +156,10 @@ const Login: React.FC = () => {
       width: "25%",
       align: "center",
       onHeaderCell: headerCell,
-      render: (_: unknown, s: Story) =>
-        s.winnerUsername === users?.username ? (s.loserUsername ?? "—") : (s.winnerUsername ?? "—"),
+      render: (_: unknown, s: Story) => {
+        if (s.judgeUsernames?.includes(users?.username ?? "")) return <span style={{ color: "#aaaaaa" }}>—</span>;
+        return s.winnerUsername === users?.username ? (s.loserUsername ?? "—") : (s.winnerUsername ?? "—");
+      },
     },
     {
       title: "Genre",
@@ -164,8 +167,10 @@ const Login: React.FC = () => {
       width: "25%",
       align: "center",
       onHeaderCell: headerCell,
-      render: (_: unknown, s: Story) =>
-        s.winnerUsername === users?.username ? (s.winGenre ?? "—") : (s.loseGenre ?? "—"),
+      render: (_: unknown, s: Story) => {
+        if (s.judgeUsernames?.includes(users?.username ?? "")) return <span style={{ color: "#aaaaaa" }}>—</span>;
+        return s.winnerUsername === users?.username ? (s.winGenre ?? "—") : (s.loseGenre ?? "—");
+      },
     },
     {
       title: "Outcome",
@@ -174,6 +179,7 @@ const Login: React.FC = () => {
       align: "center",
       onHeaderCell: headerCell,
       render: (_: unknown, s: Story) => {
+        if (s.judgeUsernames?.includes(users?.username ?? "")) return <span style={{ color: "#a8864b" }}>Judge</span>;
         if (!s.hasWinner) return <span style={{ color: "#aaaaaa" }}>Tie</span>;
         if (s.winnerUsername === users?.username) return <span style={{ color: "#4caf50" }}>Win</span>;
         return <span style={{ color: "#c0392b" }}>Loss</span>;
