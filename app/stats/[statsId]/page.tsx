@@ -108,7 +108,7 @@ export default function UserStatsPage() {
 
       <div className="stats-title-wrap">
         <h1 className="stats-title">PLAYER STATS</h1>
-        <div className="results-title-divider stats-divider">◆</div>
+        <div className="results-title-divider stats-divider">✦</div>
       </div>
 
       <div className="stats-stage">
@@ -119,14 +119,13 @@ export default function UserStatsPage() {
             <span className="stats-loading-dot" />
           </div>
         ) : stats ? (
-          <>
-            {/* Username — plain text, no circle */}
+          <div className="stats-cards-frame">
             {username && (
               <div className="stats-username">{username}</div>
             )}
 
             <div className="stats-section-label">GENERAL</div>
-            <div className="stats-grid">
+            <div className="stats-grid rows-2">
               <StatCard label="GAMES PLAYED" value={stats.gamesPlayed} />
               <StatCard label="WINS" value={stats.gamesWon} />
               <StatCard label="LOSSES" value={stats.gamesLost} />
@@ -134,13 +133,13 @@ export default function UserStatsPage() {
             </div>
 
             <div className="stats-section-label">STREAKS</div>
-            <div className="stats-grid">
+            <div className="stats-grid rows-1">
               <StatCard label="CURRENT STREAK" value={stats.currentWinStreak} accent={stats.currentWinStreak > 0} />
               <StatCard label="BEST STREAK" value={stats.highestWinStreak} />
             </div>
 
             <div className="stats-section-label">ROLE</div>
-            <div className="stats-grid">
+            <div className="stats-grid rows-2">
               <StatCard label="WINS AS WRITER" value={stats.winsAsWriter} />
               <StatCard label="WINS AS JUDGE" value={stats.winsAsJudge} />
               <StatCard label="VOTES CAST" value={stats.totalVotesCast} />
@@ -148,20 +147,20 @@ export default function UserStatsPage() {
             </div>
 
             <div className="stats-section-label">SUDDEN DEATH</div>
-            <div className="stats-grid">
+            <div className="stats-grid rows-2">
               <StatCard label="ENTRIES" value={stats.suddenDeathEntries} />
               <StatCard label="WINS" value={stats.suddenDeathWins} />
               <StatCard label="SURVIVAL RATE" value={`${suddenDeathRate}%`} />
             </div>
 
             <div className="stats-section-label">LITERARY</div>
-            <div className="stats-grid">
+            <div className={`stats-grid ${topGenre ? "rows-2" : "rows-1"}`}>
               <StatCard label="WORDS WRITTEN" value={stats.totalWordsWritten.toLocaleString()} wide />
               {topGenre && <StatCard label="TOP GENRE" value={topGenre} wide />}
             </div>
 
             {stats.winsByGenre && Object.keys(stats.winsByGenre).length > 0 && (
-              <>
+              <div className="stats-section">
                 <div className="stats-section-label">WINS BY GENRE</div>
                 <div className="stats-genre-list">
                   {Object.entries(stats.winsByGenre)
@@ -181,9 +180,9 @@ export default function UserStatsPage() {
                       </div>
                     ))}
                 </div>
-              </>
+              </div>
             )}
-          </>
+          </div>
         ) : (
           <div className="stats-empty">No statistics found.</div>
         )}
@@ -192,11 +191,12 @@ export default function UserStatsPage() {
 
       <style>{`
         .stats-page {
-          min-height: 100vh;
+          height: 100vh;
+          overflow: hidden;
           display: flex;
           flex-direction: column;
           align-items: center;
-          padding: 0.5rem 1rem 4rem;
+          padding: 0.5rem 1rem 1rem;
           position: relative;
         }
         .stats-bg-lq,
@@ -222,7 +222,7 @@ export default function UserStatsPage() {
           display: flex;
           flex-direction: column;
           align-items: center;
-          margin: 1rem 0 0.5rem;
+          margin: clamp(4px, 0.8vh, 1rem) 0 clamp(2px, 0.4vh, 0.5rem);
         }
         .stats-title-wrap .results-title-divider {
           position: static;
@@ -233,53 +233,62 @@ export default function UserStatsPage() {
         }
         .stats-title {
           font-family: var(--font-display);
-          font-size: clamp(18px, 2.7vw, 38px);
-          letter-spacing: clamp(3px, 0.56vw, 8px);
+          font-size: clamp(17px, 3vh, 46px);
+          letter-spacing: clamp(2px, 0.5vh, 8px);
           color: var(--gold-warm);
           text-shadow: 0 0 24px rgba(232, 216, 150, 0.55), 0 0 8px rgba(0, 0, 0, 0.8);
           margin: 0;
           text-align: center;
         }
         .stats-stage {
-          width: 100%;
-          max-width: 560px;
+          width: min(73vh, 95vw);
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 1rem;
-          margin-top: 0.5rem;
+          gap: clamp(4px, 0.5vh, 1rem);
+          margin-top: clamp(2px, 0.4vh, 0.5rem);
+          flex: 1;
+          min-height: 0;
+          overflow: hidden;
         }
         .stats-username {
           font-family: var(--font-cinzel), serif;
-          font-size: clamp(14px, 2.2vw, 26px);
+          font-size: clamp(14px, 2.2vh, 31px);
           letter-spacing: 0.1em;
-          margin-bottom: 0.5rem;
+          flex-shrink: 0;
+          margin-bottom: clamp(2px, 0.4vh, 0.5rem);
           text-shadow: 0 0 24px rgba(232, 216, 150, 0.55), 0 0 8px rgba(0, 0, 0, 0.8);
         }
         .stats-section-label {
           font-family: var(--font-cinzel), serif;
-          font-size: 0.6rem;
+          font-size: clamp(8px, 1.1vh, 13px);
           letter-spacing: 0.25em;
           opacity: 0.7;
           align-self: flex-start;
-          margin-top: 0.5rem;
+          flex-shrink: 0;
+          margin-top: clamp(2px, 0.4vh, 0.5rem);
           text-shadow: 0 0 24px rgba(232, 216, 150, 0.55), 0 0 8px rgba(0, 0, 0, 0.8);
         }
         .stats-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
-          gap: clamp(6px, 0.83vw, 12px);
+          grid-auto-rows: 1fr;
+          gap: clamp(3px, 0.5vh, 10px);
           width: 100%;
+          min-height: 0;
         }
+        .stats-grid.rows-1 { flex: 1; min-height: 44px; }
+        .stats-grid.rows-2 { flex: 2; min-height: 92px; }
         .stats-card {
           background: rgba(10, 14, 40, 0.55);
           border: 1px solid rgba(212, 175, 93, 0.25);
           border-radius: 4px;
-          padding: clamp(8px, 1.2vw, 18px) clamp(6px, 1.1vw, 16px);
+          padding: clamp(4px, 0.8vh, 14px) clamp(4px, 0.7vh, 12px);
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 0.35rem;
+          justify-content: center;
+          gap: clamp(2px, 0.3vh, 0.35rem);
           text-align: center;
           backdrop-filter: blur(2px);
         }
@@ -287,13 +296,13 @@ export default function UserStatsPage() {
         .stats-card.accent { border-color: rgba(255,200,80,0.5); }
         .stats-card-label {
           font-family: var(--font-cinzel), serif;
-          font-size: 0.58rem;
+          font-size: clamp(10px, 1.2vh, 14px);
           letter-spacing: 0.18em;
           opacity: 0.5;
         }
         .stats-card-value {
           font-family: var(--font-cinzel), serif;
-          font-size: clamp(16px, 3.5vw, 29px);
+          font-size: clamp(19px, 2.8vh, 37px);
           font-weight: 700;
           line-height: 1;
         }
@@ -315,7 +324,7 @@ export default function UserStatsPage() {
           flex-shrink: 0;
           opacity: 0.7;
           text-transform: uppercase;
-          font-size: 0.65rem;
+          font-size: 0.78rem;
           letter-spacing: 0.08em;
         }
         .stats-genre-bar-wrap {
@@ -334,7 +343,7 @@ export default function UserStatsPage() {
           width: 24px;
           text-align: right;
           opacity: 0.6;
-          font-size: 0.7rem;
+          font-size: 0.84rem;
         }
         .stats-loading {
           display: flex;
@@ -362,6 +371,28 @@ export default function UserStatsPage() {
           opacity: 0.5;
           letter-spacing: 0.1em;
           padding: 2rem 0;
+        }
+        .stats-cards-frame {
+          width: 100%;
+          flex: 1;
+          min-height: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: clamp(3px, 0.5vh, 1rem);
+          background: transparent;
+          border: 1px solid rgba(212, 175, 93, 0.55);
+          border-radius: 10px;
+          box-shadow: 0 0 18px rgba(212, 175, 93, 0.15);
+          padding: clamp(8px, 1vh, 1.5rem) clamp(8px, 1vh, 1.2rem);
+          overflow-y: auto;
+        }
+        .stats-section {
+          flex-shrink: 0;
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          gap: clamp(2px, 0.3vh, 6px);
         }
       `}</style>
     </div>
