@@ -243,8 +243,7 @@ useEffect(() => {
           <Button
             className={`pregame-select-btn${isMyRole ? " selected" : ""}`}
             disabled={isDisabled}
-            onClick={(e) => {
-              e.stopPropagation();
+            onClick={() => {
               // 📝 clicking own role deselects (sends NONE → backend puts user back in unassigned)
               handleSelectRole(isMyRole ? "NONE" : record.role);
             }}
@@ -353,8 +352,7 @@ useEffect(() => {
                   rowKey="key"
                   pagination={false}
                   size="small"
-                  onRow={(record) => ({ onClick: () => handleSelectRole(record.role) })}
-                  style={{ cursor: "pointer", fontFamily: "var(--font-cinzel), serif", marginBottom: "0.8cqw", fontSize: "0.9cqw" }}
+                  style={{ fontFamily: "var(--font-cinzel), serif", marginBottom: "0.8cqw", fontSize: "0.9cqw" }}
                 />
               </div>
 
