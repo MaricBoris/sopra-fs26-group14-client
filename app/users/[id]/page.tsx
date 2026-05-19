@@ -415,6 +415,7 @@ const Login: React.FC = () => {
         }}
       >
         <TextArea rows={4} value={bio} onChange={(e) => setBio(e.target.value)}
+          maxLength={255} showCount={{ formatter: ({ count, maxLength }) => <span style={{ color: "rgba(255,255,255,0.6)", fontSize: 15 }}>{count} / {maxLength}</span> }}
           placeholder="A few words about yourself..."
           style={{ background: "rgba(255,255,255,0.05)", color: "#fff", border: "1px solid rgba(212,168,87,0.5)", fontFamily: "var(--font-cinzel), serif", marginTop: 16, marginBottom: 8 }}
         />

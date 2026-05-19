@@ -881,9 +881,10 @@ text-shadow:
   color: #e8d896 !important;
   font-size: clamp(10px, 0.94vw, 13px) !important;
   padding: 3px 6px !important;
+  cursor: default !important;
 }
 .lobby-table .ant-table-tbody > tr:hover > td {
-  background: rgba(212, 175, 93, 0.08) !important;
+  background: transparent !important;
 }
 .lobby-table .ant-table-placeholder .ant-empty-description {
   color: #6b6480 !important;
@@ -917,9 +918,10 @@ text-shadow:
 .pregame-table .ant-table-tbody > tr > td {
   color: #e8d896 !important;
   font-size: clamp(11px, 1.5vh, 15px) !important;
+  cursor: default !important;
 }
 .pregame-table .ant-table-tbody > tr:hover > td {
-  background: rgba(212, 175, 93, 0.08) !important;
+  background: transparent !important;
 }
 .pregame-table .ant-table-placeholder .ant-empty-description {
   color: #6b6480 !important;
@@ -1852,8 +1854,9 @@ text-shadow:
   border: none !important;
   box-shadow: none !important;
   color: #0a0e27 !important;
-  font-family: var(--font-cormorant), serif !important;
-  font-size: 25px !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 20px !important;
+  font-weight: 300 !important;
   caret-color: #0a0e27;
 }
 /* inner input inside password wrapper — no double border */
@@ -1861,8 +1864,9 @@ text-shadow:
   background: transparent !important;
   border: none !important;
   color: #0a0e27 !important;
-  font-family: var(--font-cormorant), serif !important;
-  font-size: 25px !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 20px !important;
+  font-weight: 300 !important;
   caret-color: #0a0e27;
 }
 .register-input.ant-input::placeholder,
@@ -1954,12 +1958,12 @@ text-shadow:
 .login-input.ant-input-affix-wrapper,
 .login-input .ant-input {
   background: transparent !important; border: none !important; box-shadow: none !important;
-  color: #e8d896 !important; font-family: var(--font-cormorant), serif !important; font-size: 36px !important; caret-color: #ffffff;
+  color: #e8d896 !important; font-family: Georgia, "Times New Roman", serif !important; font-size: 32px !important; font-weight: 300 !important; caret-color: #ffffff;
   text-align: center !important; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 -1px 0 #000, 0 1px 0 #000, -1px 0 0 #000, 1px 0 0 #000 !important;
 }
 .login-input.ant-input-affix-wrapper .ant-input {
   background: transparent !important; border: none !important; box-shadow: none !important;
-  color: #e8d896 !important; font-family: var(--font-cormorant), serif !important; font-size: 36px !important; caret-color: #ffffff;
+  color: #e8d896 !important; font-family: Georgia, "Times New Roman", serif !important; font-size: 32px !important; font-weight: 300 !important; caret-color: #ffffff;
   text-align: center !important; padding-left: 1em !important;
   text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 -1px 0 #000, 0 1px 0 #000, -1px 0 0 #000, 1px 0 0 #000 !important;
 }

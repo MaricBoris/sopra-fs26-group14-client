@@ -110,7 +110,7 @@ export default function RoomsPage() {
         return (
           <Button
             className="pregame-select-btn"
-            onClick={(e) => { e.stopPropagation(); handleJoin(record); }}
+            onClick={() => handleJoin(record)}
             disabled={isCreator}
             style={{ width: "100%", height: "clamp(20px, 2.1vw, 30px)", fontSize: "clamp(9px, 0.9vw, 13px)", padding: 0 }}
           >
