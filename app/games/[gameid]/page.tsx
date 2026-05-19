@@ -597,13 +597,15 @@ const genreToBullauge = (genre: string | null | undefined): string =>
             value={responseValue}
             onChange={(e) => setDraftValue(e.target.value)}
             placeholder={
-              isUserThisPlayer && !showFirstTurnHint
-                ? "Enter your next part of the story..."
-                : isJudge
-                  ? "The writer's contribution will appear here..."
-                  : !isUserThisPlayer && !isJudge
-                  ? "Your opponent's contribution will appear here..."
-                  :""
+              game.phase === "EVALUATION"
+                ? ""
+                : isUserThisPlayer && !showFirstTurnHint
+                  ? "Enter your next part of the story..."
+                  : isJudge
+                    ? "The writer's contribution will appear here..."
+                    : !isUserThisPlayer && !isJudge
+                    ? "Your opponent's contribution will appear here..."
+                    : ""
             }
             style={{ height: "100%", resize: "none" }}
           />
@@ -865,7 +867,7 @@ return (
             className="bullauge bullaugeLeft"
             data-genre={genreToBullauge(bullaugeGenreLeft)}
           >
-            {isUserPlayer1 && (
+            {isUserPlayer1 && game.phase !== "EVALUATION" && (
               <svg
                 viewBox="0 0 400 100"
                 style={{
@@ -910,7 +912,7 @@ return (
             className="bullauge bullaugeRight"
             data-genre={genreToBullauge(bullaugeGenreRight)}
           >
-            {isUserPlayer2 && (
+            {isUserPlayer2 && game.phase !== "EVALUATION" && (
               <svg
                 viewBox="0 0 400 100"
                 style={{
