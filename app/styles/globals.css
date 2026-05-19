@@ -612,7 +612,8 @@ text-shadow:
 /* BUTTONS                                      */
 /* -------------------------------------------- */
 
-.goldButton {
+.goldButton.ant-btn {
+  --btn-bg: transparent !important;
   background: linear-gradient(
     180deg,
     rgba(212, 168, 87, 0.18) 0%,
@@ -627,7 +628,7 @@ text-shadow:
   padding: 0 clamp(10px, 1.8vw, 20px) !important;
   font-size: clamp(7px, 0.87vw, 12px) !important;
   text-transform: uppercase;
-  transition: all 0.2s !important;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, border-width 0s !important;
 }
 
 .goldButton:hover:not(:disabled) {
@@ -635,6 +636,46 @@ text-shadow:
   border-color: var(--gold) !important;
   color: var(--gold-bright) !important;
   box-shadow: 0 0 14px rgba(212, 168, 87, 0.4) !important;
+}
+
+.goldButton.ant-btn:focus,
+.goldButton.ant-btn:active,
+.goldButton.ant-btn:focus-visible,
+.goldButton.ant-btn-default:focus,
+.goldButton.ant-btn-default:active {
+  background: rgba(212, 168, 87, 0.25) !important;
+  border-color: var(--gold) !important;
+  color: var(--gold-bright) !important;
+  box-shadow: 0 0 14px rgba(212, 168, 87, 0.4) !important;
+  outline: none !important;
+}
+
+.goldButton.ant-btn:disabled,
+.goldButton.ant-btn[disabled] {
+  --btn-bg: transparent !important;
+  background: linear-gradient(
+    180deg,
+    rgba(212, 168, 87, 0.18) 0%,
+    rgba(212, 168, 87, 0.05) 100%
+  ) !important;
+  border: 1px solid var(--gold) !important;
+  color: var(--gold) !important;
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+.goldButton.ant-btn:disabled:hover,
+.goldButton.ant-btn[disabled]:hover {
+  --btn-bg: transparent !important;
+  background: linear-gradient(
+    180deg,
+    rgba(212, 168, 87, 0.18) 0%,
+    rgba(212, 168, 87, 0.05) 100%
+  ) !important;
+  border: 1px solid var(--gold) !important;
+  color: var(--gold) !important;
+  opacity: 0.4 !important;
+  box-shadow: none !important;
 }
 
 .cornerButton {
