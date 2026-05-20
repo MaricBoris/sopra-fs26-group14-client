@@ -119,7 +119,10 @@ const Tutorial: React.FC = () => {
 
           <p>
             When it is your turn, continue the story in a way that fits the shared
-            objective and supports your genre.
+            objective and supports your genre. 
+            Tip: Make sure that you end your submission with 
+            a punctuation mark! Half written sentences will not be counted, if your timer
+            runs out!
           </p>
 
           <p>
