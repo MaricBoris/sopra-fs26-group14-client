@@ -8,6 +8,8 @@ import ProfileButton from "@/components/ProfileButton";
 import { useApi } from "@/hooks/useApi";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { User } from "@/types/user";
+import { useActiveSessionCheck } from "@/hooks/useActiveSessionCheck";
+import ActiveSessionModal from "@/components/ActiveSessionModal";
 
 // type script inteface according to AchievementGetDTO
 interface Achievement {
@@ -43,6 +45,7 @@ const AchievementsPage: React.FC = () => {
   const [viewedUser, setViewedUser] = useState<User | null>(null);
   const [allAchievements, setAllAchievements] = useState<Achievement[]>([]);
   const [unlocked, setUnlocked] = useState<UserAchievement[]>([]);
+  const { modalVisible, sessionType, handleRejoin } = useActiveSessionCheck();
 
   const {
     value: token,
@@ -133,6 +136,11 @@ const AchievementsPage: React.FC = () => {
         backgroundAttachment: "fixed", //doesn't move when scrolled
       }}
     >
+      <ActiveSessionModal
+          modalVisible={modalVisible}
+          sessionType={sessionType}
+          handleRejoin={handleRejoin}
+      />
       <HomeButton /> 
       <ProfileButton />
 
@@ -171,7 +179,9 @@ const AchievementsPage: React.FC = () => {
             padding: "0 16px", //top/down 0 and left/right 16 within the container
           }}
         >
-          {allAchievements.map((a) => { //for all a's in allAchievements, map it to this function value and make a new array from all the results
+          {allAchievements
+            .filter((a) => a.name !== "SUDDEN_DEATH_SURVIVOR")
+            .map((a) => { //for all a's in allAchievements, map it to this function value and make a new array from all the results
             const ua = unlocked.find((u) => u.achievement.name === a.name); //figure out, if the achievement is in the unlocked list; find the first element in the array unlocked for which u.achievement.name === a.name
             const isUnlocked = !!ua; //if object true, if undefined false
 

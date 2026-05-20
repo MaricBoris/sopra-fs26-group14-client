@@ -7,6 +7,8 @@ import ProfileButton from "@/components/ProfileButton";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { useApi } from "@/hooks/useApi";
 import { Story } from "@/types/story";
+import { useActiveSessionCheck } from "@/hooks/useActiveSessionCheck";
+import ActiveSessionModal from "@/components/ActiveSessionModal";
 
 export default function ResultsPage() {
   const router = useRouter();
@@ -17,6 +19,7 @@ export default function ResultsPage() {
   const [stories, setStories] = useState<Story[]>([]);
   const [isMounted, setIsMounted] = useState(false);
   const [hqLoaded, setHqLoaded] = useState(false);
+  const { modalVisible, sessionType, handleRejoin } = useActiveSessionCheck();
   useEffect(() => setIsMounted(true), []);
 
   const fetchStories = useCallback(async () => {
@@ -39,7 +42,7 @@ export default function ResultsPage() {
     {
       title: "Title",
       key: "title",
-      render: (_: unknown, record: Story) => `${record.title}`,
+      render: (_: unknown, record: Story) => record.title ?? "Untitled",
     },
     {
       title: "Winner",
@@ -53,6 +56,11 @@ export default function ResultsPage() {
 
   return (
     <div className="results-page">
+      <ActiveSessionModal
+          modalVisible={modalVisible}
+          sessionType={sessionType}
+          handleRejoin={handleRejoin}
+      />
       <HomeButton />
       <ProfileButton />
 
@@ -98,7 +106,7 @@ export default function ResultsPage() {
 
           {/*Textline under the table */}
           <div className="results-screening-tagline">
-           ✦ Pick a Story—See you at the Drive-In ✦
+          ✦ Pick a Story—See you at the Drive-In ✦
           </div>
         </div>
       </div>

@@ -30,6 +30,7 @@ export default function RegisterPage() {
   const usernameVal = Form.useWatch("username", form);
   const passwordVal = Form.useWatch("password", form);
 
+
   // 📝 redirect logged-in users away from /register
   useEffect(() => {
     if (!isMounted) return;
@@ -105,6 +106,7 @@ export default function RegisterPage() {
                 <Input.TextArea
                   className="register-input"
                   maxLength={255}
+                  showCount={{ formatter: ({ count, maxLength }) => <span style={{ color: "rgba(0, 0, 0, 0.72)", fontSize: 15 }}>{count} / {maxLength}</span> }}
                   placeholder="A few words about yourself..."
                   style={{ resize: "none", height: "calc(85vh * 0.45)", fontSize: "clamp(11px, 3vh, 18px)" }}
                 />

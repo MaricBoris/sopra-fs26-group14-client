@@ -9,6 +9,8 @@ import { useApi } from "@/hooks/useApi";
 import { Story } from "@/types/story";
 import { User } from "@/types/user";
 import { GenreRating } from "@/types/genreRating";
+import { useActiveSessionCheck } from "@/hooks/useActiveSessionCheck";
+import ActiveSessionModal from "@/components/ActiveSessionModal";
 
 // maps genre names to the file slugs
 const GENRE_TO_SLUG: Record<string, string> = {
@@ -50,6 +52,7 @@ export default function StoryDetailPage() {
   const [rating, setRating] = useState<GenreRating | null>(null);
   const [voting, setVoting] = useState(false);
   const [hqLoaded, setHqLoaded] = useState(false);
+  const { modalVisible, sessionType, handleRejoin } = useActiveSessionCheck();
 
   useEffect(() => setIsMounted(true), []);
 
@@ -113,14 +116,14 @@ export default function StoryDetailPage() {
   const leftWriter = rating
     ? {
         userId: rating.winnerUserId,
-        name: rating.winnerUsername ?? story.winnerUsername ?? "Player 1",
+        name: rating.winnerUsername ?? story.winnerUsername ?? "deleted",
         genre: rating.winnerGenre ?? story.winGenre ?? null,
         votes: rating.winnerVotes ?? 0,
         userObj: winnerUser,
       }
     : {
         userId: null,
-        name: story.winnerUsername ?? "Player 1",
+        name: story.winnerUsername ?? "deleted",
         genre: story.winGenre ?? null,
         votes: 0,
         userObj: winnerUser,
@@ -129,14 +132,14 @@ export default function StoryDetailPage() {
   const rightWriter = rating
     ? {
         userId: rating.loserUserId,
-        name: rating.loserUsername ?? story.loserUsername ?? "Player 2",
+        name: rating.loserUsername ?? story.loserUsername ?? "deleted",
         genre: rating.loserGenre ?? story.loseGenre ?? null,
         votes: rating.loserVotes ?? 0,
         userObj: loserUser,
       }
     : {
         userId: null,
-        name: story.loserUsername ?? "Player 2",
+        name: story.loserUsername ?? "deleted",
         genre: story.loseGenre ?? null,
         votes: 0,
         userObj: loserUser,
@@ -206,6 +209,11 @@ export default function StoryDetailPage() {
 
   return (
     <div className="drivein-page">
+       <ActiveSessionModal
+          modalVisible={modalVisible}
+          sessionType={sessionType}
+          handleRejoin={handleRejoin}
+      />
       <HomeButton />
       <ProfileButton />
 
