@@ -9,6 +9,7 @@ export interface Story {
   creationDate: string | null;
   objective: string | null;
   title: string | null;
+  judgeUsernames?: string[];
 }
 
 export interface StoryContribution {

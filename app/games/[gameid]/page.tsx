@@ -26,7 +26,11 @@ const GamePage: React.FC = () => {
   const hasTypedThisTurnP1 = useRef(false);
   const hasTypedThisTurnP2 = useRef(false);
   const { TextArea } = Input;
-  const [starting, setStarting] = useState(true);
+  const [starting, setStarting] = useState(() => {
+    if (typeof window === "undefined") return true;
+    const seen = sessionStorage.getItem(`game-started-${gameid}`);
+    return !seen;
+  });
   const [startCountdown, setStartCountdown] = useState(5);
   const [redirectCountdown, setRedirectCountdown] = useState(20);
   const [reduceTimeLoading, setReduceTimeLoading] = useState(false);
@@ -343,13 +347,14 @@ const prevReduceTimeRef = useRef<{ writerId: number | null | undefined; count: n
  
 useEffect(() => { //pre game countdown
   if (!starting) return;
-  if (startCountdown <= 0) {
-    const id = setTimeout(() => setStarting(false), 1000);
+    if (startCountdown <= 0) {
+      sessionStorage.setItem(`game-started-${gameid}`, "true");
+      const id = setTimeout(() => setStarting(false), 1000);
+      return () => clearTimeout(id);
+    }
+    const id = setTimeout(() => setStartCountdown(x => x - 1), 1000);
     return () => clearTimeout(id);
-  }
-  const id = setTimeout(() => setStartCountdown(x => x - 1), 1000);
-  return () => clearTimeout(id);
-}, [startCountdown, starting]);
+  }, [startCountdown, starting]);
  
 useEffect(() => { //actual timer countdown
   if (!game?.turnStartedAt) return;
