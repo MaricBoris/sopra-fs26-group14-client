@@ -931,7 +931,7 @@ text-shadow:
   color: #6b6480 !important;
 }
 
-/* 📝 Container context so cqw units inside scale with the frame */
+/* Container context so cqw units inside scale with the frame */
 .pregame-frame {
   container-type: inline-size;
 }
@@ -977,7 +977,7 @@ text-shadow:
 /* PROFILE PAGE                                 */
 /* -------------------------------------------- */
 
-/* Profile table: gold styling, transparent background */
+/* Profile table */
 .profile-table .ant-table,
 .profile-table .ant-table-thead > tr > th,
 .profile-table .ant-table-tbody > tr > td,
@@ -1007,7 +1007,7 @@ text-shadow:
   padding: 3px 4px !important;
 }
 
-/* Profile action button: higher opacity than pregame for legibility inside frame */
+/* Profile action button */
 .profile-btn.ant-btn {
   background: rgba(40, 35, 90, 0.78) !important;
   border: 1px solid #d4af5d !important;
@@ -1022,7 +1022,7 @@ text-shadow:
   color: #ffffff !important;
 }
 
-/* Profile exit button: bordeaux red, tunable independently from pregame */
+/* Profile exit button */
 .profile-red-btn.ant-btn {
   background: rgba(100, 20, 30, 0.65) !important;
   border: 1px solid #d4af5d !important;
@@ -1071,7 +1071,7 @@ text-shadow:
   opacity: 0.7;
 }
 
-/* 📝 Profile info row label — decorative diamonds via CSS */
+/* Profile info row label */
 .profile-info-label::before,
 .profile-info-label::after {
   content: " ✦ ";
@@ -1079,7 +1079,7 @@ text-shadow:
   opacity: 0.7;
 }
 
-/* Pre-game exit button: same gold style but bordeaux red background */
+/* Pre-game exit button */
 .pregame-exit-btn.ant-btn {
   background: rgba(100, 20, 30, 0.65) !important;
   border: 1px solid #d4af5d !important;
@@ -1094,7 +1094,7 @@ text-shadow:
   color: #ffffff !important;
 }
 
-/* Pre-game select/deselect buttons: gold style matching lobby-create-btn but keeping compact size */
+/* Pre-game select/deselect buttons */
 .pregame-select-btn.ant-btn {
   background: rgba(40, 35, 90, 0.55) !important;
   border: 1px solid #d4af5d !important;
@@ -1112,8 +1112,7 @@ text-shadow:
   background: rgba(30, 90, 50, 0.65) !important;
 }
 
-/* Create Match button: gold-bordered, semi-transparent, fits the elevator look
-   Aliased with .btn-gold-action, so both give the same styling */
+/* Create Match button */
 .lobby-create-btn.ant-btn,
 .btn-gold-action.ant-btn {
   background: var(--blue-button) !important;
@@ -1135,7 +1134,7 @@ text-shadow:
   color: #ffffff !important;
 }
 
-/* 📝 Start Game button: same style as lobby-create-btn but with vh-based scaling */
+/* Start Game button */
 .pregame-start-btn.ant-btn {
   background: var(--blue-button) !important;
   border: 1px solid var(--gold-rim) !important;
@@ -1159,12 +1158,12 @@ text-shadow:
 /* USERS PAGE                                   */
 /* -------------------------------------------- */
 
-/* 📝 Container context so cqw units inside scale with the frame */
+/* Container context so cqw units inside scale with the frame */
 .users-frame {
   container-type: inline-size;
 }
 
-/* 📝 Gold rounded border framing the user list panel */
+/* Rounded border framing the user list panel */
 .users-list-frame {
   border: 1px solid rgba(212, 175, 93, 0.55);
   border-radius: 10px;
@@ -1172,7 +1171,7 @@ text-shadow:
   background: rgba(15, 12, 50, 0.35);
 }
 
-/* 📝 Users page table */
+/* Users page table */
 .users-table .ant-table,
 .users-table .ant-table-wrapper,
 .users-table .ant-table-container,
@@ -1208,7 +1207,7 @@ text-shadow:
   color: #6b6480 !important;
 }
 
-/* 📝 Users page logout button: red exit style matching pregame-exit-btn */
+/* Users page logout button */
 .users-logout-btn.ant-btn {
   background: rgba(100, 20, 30, 0.65) !important;
   border: 1px solid #d4af5d !important;
@@ -1285,7 +1284,7 @@ text-shadow:
   gap: 10px;
 }
 
-/* 📝 Fixed top-right Profile button */
+/* Fixed top-right Profile button */
 .profile-nav-btn.ant-btn {
   background: rgba(40, 35, 90, 0.55) !important;
   border: 1px solid #d4af5d !important;
@@ -1300,7 +1299,7 @@ text-shadow:
   color: #ffffff !important;
 }
 
-/* 📝 Fixed top-left Home button */
+/* Fixed top-left Home button */
 .home-corner-btn.ant-btn {
   background: rgba(40, 35, 90, 0.55) !important;
   border: 1px solid #d4af5d !important;
@@ -1886,7 +1885,7 @@ text-shadow:
   text-align: center;
 }
 
-/* Gold-themed transparent inputs */
+/* transparent inputs */
 .register-input.ant-input,
 .register-input.ant-input-affix-wrapper,
 .register-input .ant-input,
@@ -1900,7 +1899,7 @@ text-shadow:
   font-weight: 300 !important;
   caret-color: #0a0e27;
 }
-/* inner input inside password wrapper — no double border */
+/* inner input inside password wrapper */
 .register-input.ant-input-affix-wrapper .ant-input {
   background: transparent !important;
   border: none !important;
@@ -1926,12 +1925,11 @@ text-shadow:
   transition: background-color 5000s ease-in-out 0s;
 }
 
-/* 📝 zero out antd's default Form.Item margin so gap on the flex Form controls spacing */
 .register-form .ant-form-item {
   margin-bottom: 0 !important;
 }
 
-/* 📝 allow bio textarea to fill its absolutely-positioned wrapper */
+/* allow bio textarea to fill its wrapper */
 .register-bio-wrap,
 .register-bio-wrap .ant-form-item,
 .register-bio-wrap .ant-form-item-row,
@@ -1948,14 +1946,14 @@ text-shadow:
   height: calc(85vh * 0.22) !important;
 }
 
-/* 📝 scale down validation error messages inside the register form */
+/* validation error messages inside the register form */
 .register-form .ant-form-item-explain-error { display: none !important; }
 .register-input-error.ant-input::placeholder,
 .register-input-error .ant-input::placeholder {
   color: rgba(220, 50, 50, 0.8) !important; font-style: italic;
 }
 
-/* Secondary button — Go to Login */
+/* Secondary button: Go to Login */
 .register-secondary-btn.ant-btn {
   background: rgba(40, 35, 90, 0.8) !important;
   border: 1px solid #d4af5d !important;

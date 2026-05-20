@@ -14,7 +14,7 @@ import ProfileButton from "@/components/ProfileButton";
 import { useActiveSessionCheck } from "@/hooks/useActiveSessionCheck";
 import ActiveSessionModal from "@/components/ActiveSessionModal";
 
-// 📝 Columns for user list table
+// Columns for user list table
 const columns: TableProps<User>["columns"] = [
   {
     title: "Username",
@@ -107,7 +107,7 @@ const UsersPage: React.FC = () => {
       <HomeButton />
       <ProfileButton />
       
-      {/* 📝 Logout button fixed below Profile button */}
+      {/* Logout button */}
       <div style={{ position: "fixed", top: 76, right: 16, zIndex: 1000 }}>
         <Button
           className="users-logout-btn"
@@ -136,7 +136,7 @@ const UsersPage: React.FC = () => {
 
           <div style={{ display: "flex", justifyContent: "center" }}>
 
-            {/* 📝 Frame image filling full viewport */}
+            {/* Frame image filling full viewport */}
             <div className="users-frame" style={{ position: "relative", width: "min(85vw, calc(85vh * 1672 / 941))", aspectRatio: "1672 / 941" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -145,7 +145,7 @@ const UsersPage: React.FC = () => {
                 style={{ width: "100%", height: "100%", display: "block", pointerEvents: "none", userSelect: "none" }}
               />
 
-              {/* 📝 User list panel */}
+              {/* User list panel */}
               <div className="users-list-frame" style={{
                 position: "absolute",
                 top: "10%",

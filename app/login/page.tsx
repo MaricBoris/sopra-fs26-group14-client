@@ -26,16 +26,16 @@ const LoginPage: React.FC = () => {
   const { value: token, set: setToken, clear: clearToken } = useLocalStorage<string>("token", "");
   const { value: userId, set: setUserId, clear: clearUserId } = useLocalStorage<string>("userId", "");
 
-  // 📝 mount gate — don't redirect before localStorage values are available
+  // mount gate. don't redirect before localStorage values are available
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => setIsMounted(true), []);
 
-  // 📝 tracks whether submit was attempted — drives placeholder-as-error behaviour
+  // tracks whether submit was attempted
   const [showErrors, setShowErrors] = useState(false);
   const usernameVal = Form.useWatch("username", form);
   const passwordVal = Form.useWatch("password", form);
 
-  // 📝 redirect logged-in users away from /login
+  // redirect logged-in users away from /login
   useEffect(() => {
     if (!isMounted) return;
     if (token && userId) router.replace("/");
@@ -69,39 +69,39 @@ const LoginPage: React.FC = () => {
 
   return (
     <div style={{ minHeight: "100vh" }}>
-      {/* 📝 Fixed full-screen background */}
+      {/* Fixed full-screen background */}
       <div style={{ position: "fixed", inset: 0, backgroundImage: "url('/login_wp.webp')", backgroundSize: "cover", backgroundPosition: "center", zIndex: -1 }} />
       <HomeButton />
 
       <main style={{ display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 18, paddingBottom: 40 }}>
 
-        {/* 📝 Page title */}
+        {/* Page title */}
         <h1 className="login-title" style={{ position: "relative", transform: "none", left: "auto", top: "auto", marginBottom: 4 }}>
           LOGIN
         </h1>
         <div className="login-title-divider" style={{ position: "relative", transform: "none", left: "auto", top: "auto", marginBottom: -15 }}>✦</div>
 
-        {/* 📝 Frame — height-driven, portrait 1086×1448 */}
+        {/* Frame: height-driven */}
         <Form form={form} name="login" onFinish={handleLogin} onFinishFailed={() => setShowErrors(true)} className="login-form" validateTrigger="onSubmit">
           <div style={{ position: "relative", height: "90vh", aspectRatio: "1086 / 1448", maxWidth: "95vw" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/login_frame.webp" alt="Login frame" style={{ width: "100%", height: "100%", display: "block", pointerEvents: "none", userSelect: "none" }} />
 
-            {/* 📝 Username */}
+            {/* Username */}
             <div style={{ position: "absolute", top: "53.5%", left: "10%", right: "10%" }}>
               <Form.Item name="username" rules={[{ required: true, message: "Input your username!" }]}>
                 <Input className={`login-input${showErrors && !usernameVal ? " login-input-error" : ""}`} placeholder={showErrors && !usernameVal ? "Enter a username" : "Enter Username"} style={{ height: "clamp(28px, 3.8vh, 40px)", fontSize: "clamp(18px, 3vh, 27px)" }} />
               </Form.Item>
             </div>
 
-            {/* 📝 Password */}
+            {/* Password */}
             <div style={{ position: "absolute", top: "59.5%", left: "10%", right: "10%" }}>
               <Form.Item name="password" rules={[{ required: true, message: "Input your password!" }]}>
                 <Input.Password className={`login-input${showErrors && !passwordVal ? " login-input-error" : ""}`} placeholder={showErrors && !passwordVal ? "Enter a password" : "Enter Password"} style={{ height: "clamp(28px, 3.8vh, 40px)", fontSize: "clamp(18px, 3vh, 27px)" }} />
               </Form.Item>
             </div>
 
-            {/* 📝 Action buttons */}
+            {/* Action buttons */}
             <div style={{ position: "absolute", top: "82.9%", left: 0, right: 0, display: "flex", flexDirection: "row", gap: "clamp(8px, 1.2vh, 14px)", justifyContent: "center" }}>
               <Button
                 className="login-secondary-btn"

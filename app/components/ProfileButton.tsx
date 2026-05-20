@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react"; // 📝 mount gate to prevent reading localStorage before it's available
+import { useEffect, useState } from "react"; // mount gate to prevent reading localStorage before it's available
 import { Button } from "antd";
 import { useRouter } from "next/navigation";
 import useLocalStorage from "@/hooks/useLocalStorage";
@@ -10,7 +10,7 @@ export default function ProfileButton() {
     const { value: token } = useLocalStorage<string>("token", "");
     const { value: userId } = useLocalStorage<string>("userId", "");
 
-    // 📝 mount gate -> don't read localStorage before it's available (prevents hydration mismatch)
+    // mount gate -> don't read localStorage before it's available (prevents hydration mismatch)
     const [isMounted, setIsMounted] = useState(false);
     useEffect(() => setIsMounted(true), []);
 
@@ -22,7 +22,7 @@ export default function ProfileButton() {
         }
     };
 
-    // 📝 don't render until mounted to avoid hydration mismatch with localStorage
+    // don't render until mounted to avoid hydration mismatch with localStorage
     if (!isMounted) return null;
 
     return (

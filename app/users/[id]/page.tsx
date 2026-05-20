@@ -43,7 +43,7 @@ const Login: React.FC = () => {
         clear: clearId
       } = useLocalStorage<string>("userId", "");
 
-  const [stories, setStories] = useState<Story[]>([]); // 📝 past matches for the viewed user
+  const [stories, setStories] = useState<Story[]>([]); // past matches for the viewed user
 
   //state variables for bio changes
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -113,7 +113,7 @@ const Login: React.FC = () => {
         fetchUser();
       }, [apiService, params.id, token]);
 
-  // 📝 fetch all stories the viewed user participated in; 401 → force logout
+  // fetch all stories the viewed user participated in; if 401 then force logout
   useEffect(() => {
     if (!token || !viewedUserId) return;
     const fetchStories = async () => {
@@ -131,13 +131,13 @@ const Login: React.FC = () => {
     fetchStories();
   }, [viewedUserId, token, apiService, clearId, clearToken, router]);
 
-  // 📝 stats derived from stories relative to the viewed user's username
+  // stats derived from stories relative to the viewed user's username
   const judgedGames = stories.filter(s => s.judgeUsernames?.includes(users?.username ?? "")).length;
   const wins = stories.filter(s => s.winnerUsername === users?.username).length;
   const totalGames = stories.length - judgedGames;
   const winRate = totalGames > 0 ? Math.round((wins / totalGames) * 100) : 0;
 
-  // 📝 table columns — opponent/genre/outcome resolved relative to viewed user
+  // table columns: opponent/genre/outcome resolved relative to viewed user
   const headerCell = () => ({ style: { fontSize: 11, whiteSpace: "nowrap" as const } });
 
   const storyColumns: ColumnsType<Story> = [
@@ -272,7 +272,7 @@ const Login: React.FC = () => {
       <HomeButton />
 
 
-      {/* 📝 Delete Account button — fixed bottom right, own profile only */}
+      {/* Delete Account button: fixed bottom right, own profile only */}
       {isOwnProfile && (
         <Button
           className="profile-red-btn"
@@ -283,7 +283,7 @@ const Login: React.FC = () => {
         </Button>
       )}
 
-      {/* 📝 Users nav button */}
+      {/* Users nav button */}
       <Button
         className="profile-btn"
         onClick={() => router.push("/users")}
@@ -310,7 +310,7 @@ const Login: React.FC = () => {
         Stats
       </Button>
 
-      {/* 📝 Logout button */}
+      {/* Logout button */}
       <Button
         className="users-logout-btn"
         onClick={handleLogout}
@@ -322,21 +322,21 @@ const Login: React.FC = () => {
 
       <main style={{ display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 18, paddingBottom: 40 }}>
 
-        {/* 📝 Page title */}
+        {/* Page title */}
         <h1 className="profile-title" style={{ position: "relative", transform: "none", left: "auto", top: "auto", marginBottom: 4 }}>
           USER PROFILE
         </h1>
         <div className="profile-title-divider" style={{ position: "relative", transform: "none", left: "auto", top: "auto", marginBottom: -35 }}>✦</div>
 
-        {/* 📝 Profile frame — height-driven so it reaches near bottom of screen */}
+        {/* Profile frame: height-driven so it reaches near bottom of screen */}
         <div style={{ position: "relative", height: "92vh", aspectRatio: "1145 / 1374", maxWidth: "95vw" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/profile_frame.webp" alt="Profile frame" style={{ width: "100%", height: "100%", display: "block", pointerEvents: "none", userSelect: "none" }} />
 
-          {/* 📝 All content inside frame */}
+          {/* All content inside frame */}
           <div style={{ position: "absolute", top: "15%", left: "17%", right: "18%", bottom: "14.5%", display: "flex", flexDirection: "column", fontFamily: "var(--font-cinzel), serif", overflow: "hidden" }}>
 
-            {/* 📝 Profile info rows */}
+            {/* Profile info rows */}
             <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 6 }}>
               {[
                 { label: "USERNAME", value: users?.username ?? "—" },
@@ -347,17 +347,17 @@ const Login: React.FC = () => {
                   <div style={{ fontSize: "clamp(11px, 1.5vh, 15px)", color: "#f0e0b0", marginTop: 1, wordBreak: "break-word", whiteSpace: "normal", textAlign: "center" }}>{value}</div>
                 </div>
               ))}
-              {/* 📝 Bio row scrollable */}
+              {/* Bio row scrollable */}
               <div style={{ borderBottom: "1px solid #d4af5d80", paddingBottom: 4 }}>
                 <div className="profile-info-label" style={{ fontSize: "clamp(11px, 1.5vh, 15px)", letterSpacing: 2, color: "#d1bc6f", textAlign: "center" }}>BIO</div>
                 <div style={{ fontSize: "clamp(11px, 1.5vh, 15px)", color: "#f0e0b0", marginTop: 1, wordBreak: "break-word", whiteSpace: "normal", textAlign: "center", maxHeight: "clamp(65px, 10vh, 110px)", overflowY: "auto" }}>{users?.bio ?? "—"}</div>
               </div>
             </div>
 
-            {/* 📝 Match history heading */}
+            {/* Match history heading */}
             <div className="profile-heading" style={{ marginBottom: 8, fontSize: "clamp(11px, 1.5vh, 15px)" }}>MATCH HISTORY</div>
 
-            {/* 📝 Stats row */}
+            {/* Stats row */}
             <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
               {[
                 { label: "Games", value: totalGames },
@@ -371,7 +371,7 @@ const Login: React.FC = () => {
               ))}
             </div>
 
-            {/* 📝 Match table — flex-grows to fill remaining space */}
+            {/* Match table: flex-grows to fill remaining space */}
             <div className="profile-table" style={{ flex: 1, overflow: "hidden" }}>
               <Table<Story>
                 dataSource={stories}
@@ -387,7 +387,7 @@ const Login: React.FC = () => {
               />
             </div>
 
-            {/* 📝 Action buttons — own profile only */}
+            {/* Action buttons: own profile only */}
             {isOwnProfile && (
               <div style={{ marginTop: 20, display: "flex", gap: 8, justifyContent: "center" }}>
 <Button className="profile-btn" onClick={handleEditBio} style={{ width: "clamp(78px, 10.7vh, 104px)", height: "clamp(32px, 4.5vh, 46px)", fontSize: "clamp(10px, 1.5vh, 15px)", padding: 0 }}>Edit Bio</Button>
@@ -401,7 +401,7 @@ const Login: React.FC = () => {
 
       </main>
 
-      {/* 📝 Modals */}
+      {/* Modals */}
       <Modal
         title={<span style={{ color: "var(--gold)", fontFamily: "var(--font-cinzel), serif", letterSpacing: 2 }}>✦ EDIT BIO ✦</span>}
         open={isModalOpen}
