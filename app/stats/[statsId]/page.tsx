@@ -179,8 +179,7 @@ export default function UserStatsPage() {
 
       <style>{`
         .stats-page {
-          height: 100vh;
-          overflow: hidden;
+          min-height: 100vh;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -236,8 +235,6 @@ export default function UserStatsPage() {
           gap: clamp(4px, 0.5vh, 1rem);
           margin-top: clamp(2px, 0.4vh, 0.5rem);
           flex: 1;
-          min-height: 0;
-          overflow: hidden;
         }
         .stats-username {
           font-family: var(--font-cinzel), serif;
@@ -363,7 +360,6 @@ export default function UserStatsPage() {
         .stats-cards-frame {
           width: 100%;
           flex: 1;
-          min-height: 0;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -373,7 +369,6 @@ export default function UserStatsPage() {
           border-radius: 10px;
           box-shadow: none;
           padding: clamp(8px, 1vh, 1.5rem) clamp(8px, 1vh, 1.2rem);
-          overflow-y: auto;
         }
         .stats-section {
           flex-shrink: 0;

@@ -76,6 +76,7 @@ const [resultModalVisible, setResultModalVisible] = useState(false);
 const [resultGame, setResultGame] = useState<Game | null>(null);
 const votingInProgress = useRef(false);
 const [gameEnded, setGameEnded] = useState(false);
+const sawFinishedState = useRef(false);
 const [rulesVisible, setRulesVisible] = useState(false);
 const [frozenBullaugeSide, setFrozenBullaugeSide] = useState<"left" | "right" | null>(null);
 const [storyTitle, setStoryTitle] = useState("");
@@ -239,6 +240,7 @@ const handleReduceTime = async (): Promise<void> => {
         setGenre1(latestGame.writers[0]?.genre ?? "Genre");
         setGenre2(latestGame.writers[1]?.genre ?? "Genre");
         if (latestGame.story.hasWinner || latestGame.phase==="FINISHED") {
+          sawFinishedState.current = true; 
           setResultModalVisible(prev => {
             if (!prev) {
               setResultGame(latestGame);
@@ -246,19 +248,25 @@ const handleReduceTime = async (): Promise<void> => {
             }
             return prev;
           });
+          clearInterval(interval); //stop the polling, because game is finished
         }
       } catch (error) {
-        const appError = error as ApplicationError;
-        if (appError?.status === 404) {
-          setResultModalVisible(prev => {
-            if (!prev && !votingInProgress.current) {
-              setGameEnded(true);
+          const appError = error as ApplicationError;
+          if (appError?.status === 404) {
+            if (sawFinishedState.current || votingInProgress.current) {
+              // this is a normal game ending, not a player left ending
+              clearInterval(interval);
+              return;
             }
-            return prev;
-          });
+            setResultModalVisible(prev => {
+              if (!prev) {
+                setGameEnded(true);
+              }
+              return prev;
+            });
+          }
         }
- 
-      }
+        
     }, 1000);
  
     return () => clearInterval(interval);
@@ -384,6 +392,7 @@ const handleVoteWinner = async (writerId: number): Promise<void> => {
       writerId,
       token
     );
+    sawFinishedState.current = true;
     setGame(response);
     setResultGame(response);
     setResultModalVisible(true);
