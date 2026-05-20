@@ -45,7 +45,7 @@ interface GameGetDTO {
   judges: JudgeGetDTO[];
 }
 
-// 📝 Role rows table
+// Role rows table
 interface RoleRow {
   key: string;
   role: string;
@@ -75,8 +75,8 @@ export default function PreGameRoomPage() {
 
   useEffect(() => setIsMounted(true), []);
 
-  // 📝 Fetch room state from GET /rooms/{roomId}
-  // 📝 If room is gone (404) it was dissolved, redirect to /rooms
+  // Fetch room state from GET /rooms/{roomId}
+  // If room is gone (404) it was dissolved, redirect to /rooms
   const fetchRoom = useCallback(async () => {
     if (!token) return;
     try {
@@ -87,12 +87,12 @@ export default function PreGameRoomPage() {
     } catch (e) {
       const status = (e as { status?: number }).status;
       if (status === 404) {
-        // 📝 room gone: game may have started, try to find active game
+        // room gone: game may have started, try to find active game
         try {
           const game = await api.get<GameGetDTO>(`/games/current`, token);
           router.push(`/games/${game.gameId}`);
         } catch {
-          // 📝 no active game either: room was dissolved
+          // no active game either: room was dissolved
           message.info("The room was dissolved.");
           router.push("/rooms");
         }
@@ -102,7 +102,7 @@ export default function PreGameRoomPage() {
     }
   }, [api, roomId, token, router]);
 
-  // 📝 Mount gate + auth check + initial fetch
+  // Mount gate + auth check + initial fetch
   useEffect(() => {
     if (!isMounted) return;
     if (!token || !userId) {
@@ -112,7 +112,7 @@ export default function PreGameRoomPage() {
     fetchRoom();
   }, [isMounted, token, userId, fetchRoom, router]);
 
-  // 📝 Poll every 3s so all users see live role updates
+  // Poll every 3s so all users see live role updates
   useEffect(() => {
     if (!isMounted || !token) return;
     const interval = setInterval(fetchRoom, 3000);
@@ -140,8 +140,8 @@ useEffect(() => {
   chatBottomRef.current?.scrollIntoView({ behavior: "smooth" });
 }, [room?.chat]);
 
-  // 📝 PUT /rooms/{roomId}/leave - redirect to /rooms
-  // 📝 If this was the last user: room is dissolved, show message
+  // PUT /rooms/{roomId}/leave + redirect to /rooms
+  // If this was the last user: room is dissolved, show message
   const handleExit = async () => {
     const wasLastUser = room && (room.users.length + room.writers.length + room.judges.length) <= 1;
     try {
@@ -154,7 +154,7 @@ useEffect(() => {
     router.push("/rooms");
   };
 
-  // 📝 PUT /rooms/{roomId}/roles, refresh room
+  // PUT /rooms/{roomId}/roles, refresh room
   const handleSelectRole = async (role: string) => {
     try {
       await api.put(`/rooms/${roomId}/roles`, { role }, token);
@@ -164,7 +164,7 @@ useEffect(() => {
     }
   };
 
-  // 📝 POST /rooms/{roomId}, start game, redirect to /games/{gameId}
+  // POST /rooms/{roomId}, start game, redirect to /games/{gameId}
   const handleStartGame = async () => {
     try {
       const game = await api.post<GameGetDTO>(`/rooms/${roomId}`, {}, token);
@@ -187,16 +187,16 @@ useEffect(() => {
   };
 
   const isLobbyLeader = room?.lobbyLeader?.id === parseInt(userId ?? "0");
-  // 📝 all roles must be filled before the lobby leader can start the game
+  // all roles must be filled before the lobby leader can start the game
   const rolesReady = room ? room.writers.length === 2 && room.judges.length === 1 : false;
-  // 📝 track which role the current user holds to highlight button
+  // track which role the current user holds to highlight button
   const myRole = room
     ? room.writers.some((w) => w.id === parseInt(userId ?? "0")) ? "WRITER"
     : room.judges.some((j) => j.id === parseInt(userId ?? "0")) ? "JUDGE"
     : null
     : null;
 
-  // 📝 All participants = unassigned users + writers + judges
+  // All participants = unassigned users + writers + judges
   const allUsers = room
     ? [
         ...room.users.map((u) => u.username),
@@ -244,7 +244,7 @@ useEffect(() => {
             className={`pregame-select-btn${isMyRole ? " selected" : ""}`}
             disabled={isDisabled}
             onClick={() => {
-              // 📝 clicking own role deselects (sends NONE → backend puts user back in unassigned)
+              // clicking own role deselects (sends NONE, backend puts user back to unassigned)
               handleSelectRole(isMyRole ? "NONE" : record.role);
             }}
             style={{
@@ -271,7 +271,7 @@ useEffect(() => {
       backgroundAttachment: "fixed",
     }}>
 
-      {/* 📝 Exit button */}
+      {/* Exit button */}
       <Button
         className="pregame-exit-btn"
         onClick={handleExit}
@@ -290,10 +290,10 @@ useEffect(() => {
 
       <main style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: 0 }}>
 
-        {/* 📝 Outer wrapper */}
+        {/* Outer wrapper */}
         <div style={{ display: "flex", justifyContent: "center" }}>
 
-          {/* 📝 Frame image filling full viewport height */}
+          {/* Frame image filling full viewport height */}
           <div className="pregame-frame" style={{ position: "relative", width: "min(100vw, calc(100vh * 1448 / 1086))", aspectRatio: "1448 / 1086" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -302,7 +302,7 @@ useEffect(() => {
               style={{ width: "100%", height: "100%", display: "block", pointerEvents: "none", userSelect: "none" }}
             />
 
-            {/* 📝 Title overlaid on transparent top of frame */}
+            {/* Title */}
             <div style={{ position: "absolute", top: 0, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 20, zIndex: 5 }}>
               <h1 className="lobby-title" style={{ position: "relative", transform: "none", left: "auto", top: "auto", marginBottom: 4 }}>
                 PRE-GAME ROOM
@@ -310,7 +310,7 @@ useEffect(() => {
               <div className="lobby-title-divider" style={{ position: "relative", transform: "none", left: "auto", top: "auto", marginBottom: 0 }}>✦</div>
             </div>
 
-            {/* 📝 Users panel */}
+            {/* Users panel */}
             <div style={{
               position: "absolute",
               top: "26.4%",
@@ -325,7 +325,7 @@ useEffect(() => {
               </span>
             </div>
 
-            {/* 📝 Content panel overlaid inside the frame */}
+            {/* Content panel */}
             <div style={{
               position: "absolute",
               top: "12%",
@@ -339,12 +339,12 @@ useEffect(() => {
               overflow: "visible",
             }}>
 
-              {/* 📝 Available Roles heading */}
+              {/* Available Roles heading */}
               <div className="available-matches-heading" style={{ marginBottom: "1.6cqw", fontSize: "1.2cqw", color: "#e8d896" }}>
                 AVAILABLE ROLES
               </div>
 
-              {/* 📝 Roles table */}
+              {/* Roles table */}
               <div className="pregame-table">
                 <Table
                   dataSource={roleRows}
@@ -357,7 +357,7 @@ useEffect(() => {
               </div>
 
             </div>
-            {/* 📝 Chat sidebar toggle button */}
+            {/* Chat sidebar toggle button */}
             <button
               onClick={() => setChatOpen(o => !o)}
               style={{
@@ -383,7 +383,7 @@ useEffect(() => {
               {chatOpen ? "✕" : "✒ CHAT"}
             </button>
 
-            {/* 📝 Chat sidebar */}
+            {/* Chat sidebar */}
             {chatOpen && (
               <div style={{
                 position: "fixed",
@@ -489,10 +489,10 @@ useEffect(() => {
               </div>
             )}
 
-            {/* 📝 Settings row  */}
+            {/* Settings row  */}
             <div style={{ position: "absolute", top: "31%", left: "50%", transform: "translateX(-50%)", display: "flex", gap: 5 }}>
 
-              {/* 📝 Max Rounds button + dropdown */}
+              {/* Max Rounds button + dropdown */}
               <div style={{ position: "relative" }}>
                 <Button
                   className="pregame-select-btn"
@@ -533,7 +533,7 @@ useEffect(() => {
                 )}
               </div>
 
-              {/* 📝 Round Timer button + dropdown */}
+              {/* Round Timer button + dropdown */}
               <div style={{ position: "relative" }}>
                 <Button
                   className="pregame-select-btn"
@@ -575,7 +575,7 @@ useEffect(() => {
               </div>
             </div>
 
-            {/* 📝 Start Game button — independent absolute div */}
+            {/* Start Game button */}
             {isLobbyLeader && (
               <div style={{ position: "absolute", top: "75.35%", left: "50%", transform: "translateX(-50%)" }}>
                 <Button
