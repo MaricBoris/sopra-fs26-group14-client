@@ -136,7 +136,7 @@ export default function UserStatsPage() {
             <div className="stats-section-label">ROLE</div>
             <div className="stats-grid rows-2">
               <StatCard label="WINS AS WRITER" value={stats.winsAsWriter} />
-              <StatCard label="WINS AS JUDGE" value={stats.winsAsJudge} />
+              <StatCard label="GAMES AS JUDGE" value={stats.winsAsJudge} />
               <StatCard label="VOTES CAST" value={stats.totalVotesCast} />
               <StatCard label="UNANIMOUS WINS" value={stats.unanimousWins} />
             </div>
