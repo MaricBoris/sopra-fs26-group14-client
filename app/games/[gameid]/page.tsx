@@ -25,6 +25,7 @@ const GamePage: React.FC = () => {
   const [quoteStatusP2, setQuoteStatusP2] = useState<null | "incorporated" | "expired">(null);
   const [showIncorporatedHintP1, setShowIncorporatedHintP1] = useState(false);
   const [showIncorporatedHintP2, setShowIncorporatedHintP2] = useState(false);
+  const [evalSettled, setEvalSettled] = useState(false);
   const hasTypedThisTurnP1 = useRef(false);
   const hasTypedThisTurnP2 = useRef(false);
   const { TextArea } = Input;
@@ -198,10 +199,18 @@ const handleExit=async() : Promise<void> =>{
   return () => window.removeEventListener("beforeunload", onBeforeUnload);
 }, [gameid, token, gameEnded]);*/
 
+const remainingOwnTurns = (playerIdx: 0 | 1): number => {
+  if (!game) return 0;
+  const firstTurn = game.writers[playerIdx]?.turn ? game.currentRound : game.currentRound + 1;
+  if (firstTurn > game.maxRounds) return 0;
+  return Math.floor((game.maxRounds - firstTurn) / 2) + 1;
+};
+
 const [quotedP1, setQuotedP1] = useState(false);
 const [quotedP2, setQuotedP2] = useState(false);
  
 const handleQuoteFetch = async (player: 1 | 2): Promise<void> => {
+    if (remainingOwnTurns((player - 1) as 0 | 1) < 2) return;
     try {
         await apiService.get<Game>(`/games/${gameid}/quotes?player=${player}`, token);
         if (player === 1) {
@@ -273,7 +282,12 @@ const computeQuoteExpired = (playerIdx: 0 | 1): boolean => {
   if (!game || !writer?.quote) return false;
   const assigned = writer.quoteAssignedRound ?? game.currentRound;
   const turnsLeft = 2 - Math.ceil((game.currentRound - assigned) / 2);
-  return turnsLeft <= 0;
+
+  if (turnsLeft <= 0) return true;
+  if (game.phase !== "WRITING" && evalSettled && game.currentRound - assigned >= 2) {
+    return true;
+  }
+  return false;
 };
 const quoteExpiredP1 = computeQuoteExpired(0);
 const quoteExpiredP2 = computeQuoteExpired(1);
@@ -308,6 +322,16 @@ const prevReduceTimeRef = useRef<{ writerId: number | null | undefined; count: n
    if (quoteUsedP2 || quoteIncorporatedP2) setQuoteStatusP2("incorporated");
    else if (quoteExpiredP2) setQuoteStatusP2("expired");
  }, [quoteStatusP2, game?.writers[1]?.quote, quoteUsedP2, quoteIncorporatedP2, quoteExpiredP2]);
+
+//lil edge case fix to allow last turn quote implementation without running into eval phase expiry
+useEffect(() => {
+  if (game?.phase === "WRITING" || !game) {
+    setEvalSettled(false);
+    return;
+  }
+  const t = setTimeout(() => setEvalSettled(true), 3000);
+  return () => clearTimeout(t);
+}, [game?.phase]);
 
 // Quote implementation notification
   useEffect(() => {
@@ -1035,7 +1059,7 @@ return (
         <div className="footerPillWrap">
           {isJudge && game.phase === "WRITING" && (
             <button
-              disabled={ quotedP1}
+              disabled={ quotedP1 || remainingOwnTurns(0) < 2}
               onClick={() => handleQuoteFetch(1)}
               className="footerPill"
               style={{
@@ -1086,7 +1110,7 @@ return (
           
       {isJudge && game.phase === "WRITING" && (
         <button
-          disabled={!isJudge || quotedP2}
+          disabled={quotedP2 || remainingOwnTurns(1) < 2}
           onClick={() => handleQuoteFetch(2)}
           className="footerPill"
           style={{
