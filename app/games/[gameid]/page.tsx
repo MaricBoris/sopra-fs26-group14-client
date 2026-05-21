@@ -21,6 +21,8 @@ const GamePage: React.FC = () => {
   const [writer2Genre, setGenre2] = useState<string>("Genre");
   const [quoteUsedP1, setQuoteUsedP1] = useState(false);
   const [quoteUsedP2, setQuoteUsedP2] = useState(false);
+  const [quoteStatusP1, setQuoteStatusP1] = useState<null | "incorporated" | "expired">(null);
+  const [quoteStatusP2, setQuoteStatusP2] = useState<null | "incorporated" | "expired">(null);
   const [showIncorporatedHintP1, setShowIncorporatedHintP1] = useState(false);
   const [showIncorporatedHintP2, setShowIncorporatedHintP2] = useState(false);
   const hasTypedThisTurnP1 = useRef(false);
@@ -266,25 +268,46 @@ const handleReduceTime = async (): Promise<void> => {
  
 const quoteIncorporatedP1 = !!(game?.writers[0]?.quote && wholeStoryText.toLowerCase().includes(game.writers[0].quote.toLowerCase()));
 const quoteIncorporatedP2 = !!(game?.writers[1]?.quote && wholeStoryText.toLowerCase().includes(game.writers[1].quote.toLowerCase()));
+const computeQuoteExpired = (playerIdx: 0 | 1): boolean => {
+  const writer = game?.writers[playerIdx];
+  if (!game || !writer?.quote) return false;
+  const assigned = writer.quoteAssignedRound ?? game.currentRound;
+  const turnsLeft = 2 - Math.ceil((game.currentRound - assigned) / 2);
+  return turnsLeft <= 0;
+};
+const quoteExpiredP1 = computeQuoteExpired(0);
+const quoteExpiredP2 = computeQuoteExpired(1);
 const canReduceTime = isJudge && game?.phase === "WRITING" && reduceTimeLeft > 0 && countdown > (game?.reducedTimeThreshold ?? 45);
 const prevReduceTimeRef = useRef<{ writerId: number | null | undefined; count: number } | null>(null);
  
  // "quote incorperated" for 3 seconds, triggers exactly once at the transition from false to true
   useEffect(() => {
-    if (quoteIncorporatedP1 || quoteUsedP1) {
+      if (quoteStatusP1 === null) return;
       setShowIncorporatedHintP1(true);
       const t = setTimeout(() => setShowIncorporatedHintP1(false), 3000);
       return () => clearTimeout(t);
-    }
-  }, [quoteIncorporatedP1, quoteUsedP1]);
+    }, [quoteStatusP1]);
 
   useEffect(() => {
-    if (quoteIncorporatedP2 || quoteUsedP2) {
+      if (quoteStatusP2 === null) return;
       setShowIncorporatedHintP2(true);
       const t = setTimeout(() => setShowIncorporatedHintP2(false), 3000);
       return () => clearTimeout(t);
-    }
-  }, [quoteIncorporatedP2, quoteUsedP2]);
+    }, [quoteStatusP2]);
+
+ useEffect(() => {
+   if (quoteStatusP1 !== null) return;           //freezes quotestatus so no change can happen after expiry
+   if (!game?.writers[0]?.quote) return;
+   if (quoteUsedP1 || quoteIncorporatedP1) setQuoteStatusP1("incorporated");
+   else if (quoteExpiredP1) setQuoteStatusP1("expired");
+ }, [quoteStatusP1, game?.writers[0]?.quote, quoteUsedP1, quoteIncorporatedP1, quoteExpiredP1]);
+
+ useEffect(() => {
+   if (quoteStatusP2 !== null) return;
+   if (!game?.writers[1]?.quote) return;
+   if (quoteUsedP2 || quoteIncorporatedP2) setQuoteStatusP2("incorporated");
+   else if (quoteExpiredP2) setQuoteStatusP2("expired");
+ }, [quoteStatusP2, game?.writers[1]?.quote, quoteUsedP2, quoteIncorporatedP2, quoteExpiredP2]);
   useEffect(() => {
     if (!token || !gameid ) return;
     if (!isUserPlayer1 || !isPlayer1Active) return;
@@ -565,6 +588,9 @@ const genreToBullauge = (genre: string | null | undefined): string =>
     const playerNum = (playerIdx + 1) as 1 | 2;
     const draftValue = playerIdx === 0 ? OneInput : TwoInput;
     const hasTypedRef = playerIdx === 0 ? hasTypedThisTurnP1 : hasTypedThisTurnP2;
+    const quoteStatus = playerIdx === 0 ? quoteStatusP1 : quoteStatusP2;
+    const quoteSettling = playerIdx === 0 ? showIncorporatedHintP1 : showIncorporatedHintP2;
+    const showFullQuoteBox = quoteStatus === null || quoteSettling;
     if (draftValue.length > 0) {
       hasTypedRef.current = true;
     }
@@ -633,85 +659,80 @@ const genreToBullauge = (genre: string | null | undefined): string =>
           </Tooltip>
         </div>
   
-        {(isUserThisPlayer || isJudge) && writer?.quote && (!(quoteUsed || quoteIncorporated) || (playerIdx === 0 ? showIncorporatedHintP1 : showIncorporatedHintP2)) && (
+        {(isUserThisPlayer || isJudge) && writer?.quote && (
           <div style={{ marginTop: "clamp(2px, 0.8vh, 6px)", flexShrink: 0 }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                marginBottom: 2,
-              }}
-            >
-              <span className="sectionLabel">YOUR QUOTE</span>
-  
-              {(isUserThisPlayer || isJudge) && writer?.quote && (
-                <button
-                  onClick={() => navigator.clipboard.writeText(writer?.quote ?? "")}
-                  className="assignQuoteButton"
-                  title="Copy quote to clipboard"
+            {!showFullQuoteBox ? (
+              // ---- settled: compact line, persists for the rest of the game ----
+              quoteStatus === "incorporated" ? (
+                <div style={{ fontSize: 12, color: "#7fdc9b", textAlign: "center", letterSpacing: 1, padding: "6px 0" }}>
+                  Quote incorporated!
+                </div>
+              ) : (
+                <div style={{ fontSize: 12, color: "#e74c3c", textAlign: "center", letterSpacing: 1, padding: "6px 0" }}>
+                  Quote expired!
+                </div>
+              )
+            ) : (
+              // ---- active OR 3s transition: full box stays visible ----
+              <>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 2,
+                  }}
                 >
-                  ⧉ Copy
-                </button>
-              )}
-            </div>
-  
-            <div className="goldInput">
-              <TextArea
-                placeholder="Quote will appear here..."
-                value={writer?.quote ?? ""}
-                readOnly
-                rows={2}
-                style={{ fontSize: "clamp(9px, 1.1vh, 12px)", resize: "none" }}
-              />
-            </div>
-  
-            {writer?.quote &&
-              !quoteUsed &&
-              !quoteIncorporated &&
-              isUserThisPlayer &&
-              (() => {
-                const assigned = writer.quoteAssignedRound ?? game.currentRound;
-                const turnsLeft = 2 - Math.ceil((game.currentRound - assigned) / 2);
-                const expired = turnsLeft <= 0;
-  
-                return (
-                  <div
-                    style={{
-                      fontSize: 10,
-                      color: expired ? "#e74c3c" : "var(--gold-bright)",
-                      textAlign: "center",
-                      marginTop: 3,
-                    }}
+                  <span className="sectionLabel">YOUR QUOTE</span>
+                  <button
+                    onClick={() => navigator.clipboard.writeText(writer?.quote ?? "")}
+                    className="assignQuoteButton"
+                    title="Copy quote to clipboard"
                   >
-                    {/*{expired ? "Quote expired!" : `Use in next ${turnsLeft} turn${turnsLeft !== 1 ? "s" : ""}`}*/}
-                    {expired ? "Quote expired!" : 'Use in the next turn'}
+                    ⧉ Copy
+                  </button>
+                </div>
+
+                <div className="goldInput">
+                  <TextArea
+                    placeholder="Quote will appear here..."
+                    value={writer?.quote ?? ""}
+                    readOnly
+                    rows={2}
+                    style={{ fontSize: "clamp(9px, 1.1vh, 12px)", resize: "none" }}
+                  />
+                </div>
+
+                {quoteStatus === "incorporated" ? (
+                  <div style={{ fontSize: 10, color: "#7fdc9b", textAlign: "center", marginTop: 3 }}>
+                    Quote incorporated!
                   </div>
-                );
-              })()}
-  
-            {(quoteUsed || quoteIncorporated) && isUserThisPlayer && (
-              <div
-                style={{
-                  fontSize: 10,
-                  color: "#7fdc9b",
-                  textAlign: "center",
-                  marginTop: 3,
-                }}
-              >
-                Quote incorporated!
-              </div>
+                ) : quoteStatus === "expired" ? (
+                  <div style={{ fontSize: 10, color: "#e74c3c", textAlign: "center", marginTop: 3 }}>
+                    Quote expired!
+                  </div>
+                ) : isUserThisPlayer ? (
+                   (() => {
+                   const assigned = writer.quoteAssignedRound ?? game.currentRound;
+                   const turnsLeft = 2 - Math.ceil((game.currentRound - assigned) / 2);
+                   return (
+                   <div style={{ fontSize: 10, color: "var(--gold-bright)", textAlign: "center", marginTop: 3 }}>
+                   Incorporate in next {turnsLeft} turn{turnsLeft !== 1 ? "s" : ""}
+                   </div>
+                   );
+               })()
+              ) : null}
+              </>
             )}
           </div>
         )}
-  
         <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            marginTop: "clamp(4px, 1.16vw, 16px)",
-            flexShrink: 0,
-          }}
+           style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "clamp(4px, 1.16vw, 16px)",
+              flexShrink: 0,
+            }}
         >
           <Button
             onClick={() => {console.log("clicked"); handleSubmit(playerNum, draftValue); }}
