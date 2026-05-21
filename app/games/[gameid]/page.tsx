@@ -316,7 +316,7 @@ const prevReduceTimeRef = useRef<{ writerId: number | null | undefined; count: n
     const name = game?.writers[0]?.username ?? "Player 1";
     if (quoteStatusP1 === "incorporated") {
       notification.success({
-        message: "Quote successfully woven in!",
+        title: "Quote successfully woven in!",
         description: isJudge
           ? `${name} has woven their quote into the story!`
           : "You have successfully woven the quote into the story.",
@@ -325,7 +325,7 @@ const prevReduceTimeRef = useRef<{ writerId: number | null | undefined; count: n
       });
     } else {
       notification.error({
-        message: "Quote expired!",
+        title: "Quote expired!",
         description: isJudge
           ? `${name} has failed to implement their quote.`
           : "You failed to incorporate your quote in time.",
@@ -341,7 +341,7 @@ const prevReduceTimeRef = useRef<{ writerId: number | null | undefined; count: n
     const name = game?.writers[1]?.username ?? "Player 2";
     if (quoteStatusP2 === "incorporated") {
       notification.success({
-        message: "Quote successfully woven in!",
+        title: "Quote successfully woven in!",
         description: isJudge
           ? `${name} has woven their quote into the story!`
           : "You have successfully woven the quote into the story.",
@@ -350,7 +350,7 @@ const prevReduceTimeRef = useRef<{ writerId: number | null | undefined; count: n
       });
     } else {
       notification.error({
-        message: "Quote expired!",
+        title: "Quote expired!",
         description: isJudge
           ? `${name} has failed to implement their quote.`
           : "You failed to incorporate your quote in time.",
