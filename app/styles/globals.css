@@ -2742,6 +2742,12 @@ You can only use ::before and ::after once per element*/
 
 /* notification and errors */
 
+.ant-notification-notice-icon-success,
+.ant-notification-notice-icon-success svg {
+  color: #7fdc9b !important;
+  fill: #7fdc9b !important;
+}
+
 .ant-notification-notice-title {
   color: var(--gold) !important;
   font-family: var(--font-cinzel), serif !important;
