@@ -308,6 +308,57 @@ const prevReduceTimeRef = useRef<{ writerId: number | null | undefined; count: n
    if (quoteUsedP2 || quoteIncorporatedP2) setQuoteStatusP2("incorporated");
    else if (quoteExpiredP2) setQuoteStatusP2("expired");
  }, [quoteStatusP2, game?.writers[1]?.quote, quoteUsedP2, quoteIncorporatedP2, quoteExpiredP2]);
+
+// Quote implementation notification
+  useEffect(() => {
+    if (quoteStatusP1 === null) return;
+    if (!(isUserPlayer1 || isJudge)) return;
+    const name = game?.writers[0]?.username ?? "Player 1";
+    if (quoteStatusP1 === "incorporated") {
+      notification.success({
+        message: "Quote successfully woven in!",
+        description: isJudge
+          ? `${name} has woven their quote into the story!`
+          : "You have successfully woven the quote into the story.",
+        placement: "top",
+        duration: 3,
+      });
+    } else {
+      notification.error({
+        message: "Quote expired!",
+        description: isJudge
+          ? `${name} has failed to implement their quote.`
+          : "You failed to incorporate your quote in time.",
+        placement: "top",
+        duration: 3,
+      });
+    }
+  }, [quoteStatusP1, isUserPlayer1, isJudge]);
+
+  useEffect(() => {
+    if (quoteStatusP2 === null) return;
+    if (!(isUserPlayer2 || isJudge)) return;
+    const name = game?.writers[1]?.username ?? "Player 2";
+    if (quoteStatusP2 === "incorporated") {
+      notification.success({
+        message: "Quote successfully woven in!",
+        description: isJudge
+          ? `${name} has woven their quote into the story!`
+          : "You have successfully woven the quote into the story.",
+        placement: "top",
+        duration: 3,
+      });
+    } else {
+      notification.error({
+        message: "Quote expired!",
+        description: isJudge
+          ? `${name} has failed to implement their quote.`
+          : "You failed to incorporate your quote in time.",
+        placement: "top",
+        duration: 3,
+      });
+    }
+  }, [quoteStatusP2, isUserPlayer2, isJudge]);
   useEffect(() => {
     if (!token || !gameid ) return;
     if (!isUserPlayer1 || !isPlayer1Active) return;
@@ -711,13 +762,13 @@ const genreToBullauge = (genre: string | null | undefined): string =>
                   <div style={{ fontSize: 10, color: "#e74c3c", textAlign: "center", marginTop: 3 }}>
                     Quote expired!
                   </div>
-                ) : isUserThisPlayer ? (
+                ) : (isUserThisPlayer || isJudge) ? (
                    (() => {
                    const assigned = writer.quoteAssignedRound ?? game.currentRound;
                    const turnsLeft = 2 - Math.ceil((game.currentRound - assigned) / 2);
                    return (
                    <div style={{ fontSize: 10, color: "var(--gold-bright)", textAlign: "center", marginTop: 3 }}>
-                   Incorporate in next {turnsLeft} turn{turnsLeft !== 1 ? "s" : ""}
+                   Incorporate in the next {turnsLeft} turn{turnsLeft !== 1 ? "s" : ""}
                    </div>
                    );
                })()
