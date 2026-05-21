@@ -79,6 +79,7 @@ const [resultGame, setResultGame] = useState<Game | null>(null);
 const votingInProgress = useRef(false);
 const [gameEnded, setGameEnded] = useState(false);
 const sawFinishedState = useRef(false);
+const endgameObserved = useRef(false);
 const [rulesVisible, setRulesVisible] = useState(false);
 const [frozenBullaugeSide, setFrozenBullaugeSide] = useState<"left" | "right" | null>(null);
 const [storyTitle, setStoryTitle] = useState("");
@@ -241,8 +242,12 @@ const handleReduceTime = async (): Promise<void> => {
         latestGame.story.storyContributions?.map((c) => c.text).join(" ") ?? "");
         setGenre1(latestGame.writers[0]?.genre ?? "Genre");
         setGenre2(latestGame.writers[1]?.genre ?? "Genre");
+        if (latestGame.phase === "EVALUATION") { //we can actually be sure, that the game will end regularly even from evaluation on, because of the autovotes
+          endgameObserved.current = true;
+        }
         if (latestGame.story.hasWinner || latestGame.phase==="FINISHED") {
-          sawFinishedState.current = true; 
+          sawFinishedState.current = true;
+          endgameObserved.current = true; 
           setResultModalVisible(prev => {
             if (!prev) {
               setResultGame(latestGame);
@@ -255,20 +260,20 @@ const handleReduceTime = async (): Promise<void> => {
       } catch (error) {
           const appError = error as ApplicationError;
           if (appError?.status === 404) {
-            if (sawFinishedState.current || votingInProgress.current) {
+            clearInterval(interval);
+            if (sawFinishedState.current || votingInProgress.current || endgameObserved.current) {
               // this is a normal game ending, not a player left ending
-              clearInterval(interval);
+              setResultModalVisible(prev => {
+                if (!prev) {
+                  router.push("/");
+                }
+                return prev;
+              });
               return;
             }
-            setResultModalVisible(prev => {
-              if (!prev) {
-                setGameEnded(true);
-              }
-              return prev;
-            });
-          }
+            setGameEnded(true); //in case we're pretty much sure, the 404 is caused by player leave
         }
-        
+      }
     }, 1000);
  
     return () => clearInterval(interval);
