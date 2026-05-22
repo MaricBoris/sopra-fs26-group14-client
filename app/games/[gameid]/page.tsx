@@ -35,7 +35,7 @@ const GamePage: React.FC = () => {
     return !seen;
   });
   const [startCountdown, setStartCountdown] = useState(5);
-  const [redirectCountdown, setRedirectCountdown] = useState(20);
+  const [redirectCountdown, setRedirectCountdown] = useState(40);
   const [reduceTimeLoading, setReduceTimeLoading] = useState(false);
  const [timerReduced, setTimerReduced] = useState(false);
 const {
@@ -441,9 +441,7 @@ useEffect(() => {
       setTwoInput("");
     }
   }, [isUserPlayer2, isPlayer2Active]);
- 
- 
- 
+
   useEffect(() => { //executes the "cleanup", after a writer leave was detected
   if (!gameEnded) return;
  
@@ -586,7 +584,7 @@ useEffect(() => {
  
 useEffect(() => {
   if (!resultModalVisible) {
-    setRedirectCountdown(20); 
+    setRedirectCountdown(40);
     setStoryTitle("");       
     setTitleSubmitted(false);
     return;
@@ -610,7 +608,7 @@ useEffect(() => {
     }
     setResultModalVisible(false);
     router.push("/");
-  }, 20000);
+  }, 40000);
  
   return () => {
     clearTimeout(timeout);
