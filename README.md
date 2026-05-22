@@ -71,6 +71,7 @@ npm run dev
 ```
 
 ### Run with Docker locally
+These methods work with the production backend
 
 ```bash
 docker build -t sopra-client:local-test .
@@ -78,6 +79,7 @@ docker run -p 3000:3000 sopra-client:local-test
 ```
 
 ### Run with docker remotely
+These methods work with the production backend
 ```bash
 docker pull sopragroup14/sopra-fs26-group-14-client:intel
 docker run -p 3000:3000 sopragroup14/sopra-fs26-group-14-client:intel
