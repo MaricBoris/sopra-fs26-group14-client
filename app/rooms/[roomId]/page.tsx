@@ -432,7 +432,7 @@ useEffect(() => {
                         fontSize: "clamp(11px, 1.5vh, 14px)",
                         color: "#e8d896",
                         fontFamily: "var(--font-cinzel), serif",
-                        wordBreak: "break-all",
+                        wordBreak: "break-word",
                         overflowWrap: "break-word",
                       }}>
                         <span style={{ color: "var(--gold)" }}>{msg.username}</span>
