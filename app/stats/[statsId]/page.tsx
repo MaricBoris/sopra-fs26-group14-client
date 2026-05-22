@@ -121,7 +121,7 @@ export default function UserStatsPage() {
 
             <div className="stats-section-label">GENERAL</div>
             <div className="stats-grid rows-2">
-              <StatCard label="GAMES PLAYED" value={stats.gamesPlayed} />
+              <StatCard label="GAMES PLAYED AS WRITER" value={stats.gamesPlayed} />
               <StatCard label="WINS" value={stats.gamesWon} />
               <StatCard label="LOSSES" value={stats.gamesLost} />
               <StatCard label="WIN RATE" value={`${winRate}%`} />
