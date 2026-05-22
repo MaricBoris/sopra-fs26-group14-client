@@ -10,6 +10,7 @@ import { useApi } from "@/hooks/useApi";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { User } from "@/types/user";
 import { Story } from "@/types/story";
+import { UserStatistics } from "@/types/userStatistics";
 import { Button, Input, Table, Modal, message } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import React, { useEffect, useState } from "react";
@@ -44,6 +45,7 @@ const Login: React.FC = () => {
       } = useLocalStorage<string>("userId", "");
 
   const [stories, setStories] = useState<Story[]>([]); // past matches for the viewed user
+  const [stats, setStats] = useState<UserStatistics | null>(null);
 
   //state variables for bio changes
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -131,10 +133,24 @@ const Login: React.FC = () => {
     fetchStories();
   }, [viewedUserId, token, apiService, clearId, clearToken, router]);
 
-  // stats derived from stories relative to the viewed user's username
-  const judgedGames = stories.filter(s => s.judgeUsernames?.includes(users?.username ?? "")).length;
-  const wins = stories.filter(s => s.winnerUsername === users?.username).length;
-  const totalGames = stories.length - judgedGames;
+  // fetch the same stats object the stats page uses, so numbers match exactly
+  useEffect(() => {
+    if (!token || !viewedUserId) return;
+    const fetchStats = async () => {
+      try {
+        const response = await apiService.get<UserStatistics>(`/stats/user/${viewedUserId}`, token);
+        setStats(response);
+      } catch {
+        //do nothing, fields fall back to 0
+      }
+    };
+    fetchStats();
+  }, [viewedUserId, token, apiService]);
+
+  // stats come from the backend now
+  
+  const totalGames = stats?.gamesPlayed ?? 0;
+  const wins = stats?.gamesWon ?? 0;
   const winRate = totalGames > 0 ? Math.round((wins / totalGames) * 100) : 0;
 
   // table columns: opponent/genre/outcome resolved relative to viewed user

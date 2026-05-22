@@ -85,9 +85,6 @@ const [rulesVisible, setRulesVisible] = useState(false);
 const [frozenBullaugeSide, setFrozenBullaugeSide] = useState<"left" | "right" | null>(null);
 const [storyTitle, setStoryTitle] = useState("");
 const [titleSubmitted, setTitleSubmitted] = useState(false);
-const storyRef = useRef<HTMLDivElement>(null);
-const textareaRefP1 = useRef<HTMLTextAreaElement>(null);
-const textareaRefP2 = useRef<HTMLTextAreaElement>(null);
 
 // genre-bullauge logic:
 // writers always see their own genre on both sides
@@ -445,24 +442,6 @@ useEffect(() => {
     }
   }, [isUserPlayer2, isPlayer2Active]);
 
-  useEffect(() => {
-    storyRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [wholeStoryText]);
-
-  useEffect(() => {
-    if (textareaRefP1.current) {
-      textareaRefP1.current.scrollTop = textareaRefP1.current.scrollHeight;
-    }
-  }, [game?.writers[0]?.text]);
-
-  useEffect(() => {
-    if (textareaRefP2.current) {
-      textareaRefP2.current.scrollTop = textareaRefP2.current.scrollHeight;
-    }
-  }, [game?.writers[1]?.text]);
- 
- 
- 
   useEffect(() => { //executes the "cleanup", after a writer leave was detected
   if (!gameEnded) return;
  
@@ -735,7 +714,6 @@ const genreToBullauge = (genre: string | null | undefined): string =>
             disabled={!isUserThisPlayer || !isThisPlayerActive || game.phase === "EVALUATION"}
             value={responseValue}
             onChange={(e) => setDraftValue(e.target.value)}
-            ref={playerIdx === 0 ? textareaRefP1 : textareaRefP2}
             placeholder={
               game.phase === "EVALUATION"
                 ? ""
@@ -965,12 +943,12 @@ return (
  
         <div className="slotMiddle">
           <div
-            ref={storyRef}
             style={{
               flex: 1,
               overflowY: "auto",
               overflowX: "hidden",
-              padding: "clamp(10px, 2.4vw, 35px) 12px 0 20px",
+              padding: "0 12px 0 20px",
+              borderTop: "clamp(10px, 2.4vw, 35px) solid transparent",
               minHeight: 0,
             }}
           >
