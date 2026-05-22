@@ -3,13 +3,14 @@
 ---
 
 ## Table of Contents
-1. [Introduction](#1-introduction)
-2. [Technologies Used](#2-technologies-used)
-3. [High-Level Components](#3-high-level-components)
-4. [Launch & Deployment](#4-launch--deployment)
-5. [Roadmap](#5-roadmap)
-6. [Authors and Acknowledgment](#6-authors-and-acknowledgment)
-7. [License](#7-license)
+1. [Introduction](#introduction)
+2. [Technologies Used](#technologies-used)
+3. [High-Level Components](#high-level-components)
+4. [Launch & Deployment](#launch--deployment)
+5. [Illustrations](#illustrations)
+6. [Roadmap](#roadmap)
+7. [Authors and Acknowledgment](#authors-and-acknowledgment)
+8. [License](#license)
 
 ---
 
@@ -28,7 +29,7 @@ The core motivation of our game is to provide for a fun writing exercise that ha
 * Genres: each writer is secretly assigned a genre
 * Shared theme: the common story setting or hook that both writers must anchor their story to
 * Turns: writers alternate adding to a single shared story, each trying to pull the narrative toward their designated genre
-* Quotes: the judge can assign a random ZenQuotes quote to either writer at any time, the writer must then incorporate it within 2 of their own turns or face pontetial consequences
+* Quotes: the judge can assign a random ZenQuotes quote to either writer at any time, the writer must then incorporate it within 2 of their own turns or face potential consequences
 * Winning: whoever steered the story most convincingly toward their genre (in the judge's view) wins
 
 ---
@@ -61,7 +62,7 @@ The Story Detail Page displays the full text of a completed story, allowing for 
 ### Profile Page [(link)](app/users/[id]/page.tsx)
 The Profile Page shows a user's match history, win rate, bio and account information. Own profile holders can edit their bio, change their password or delete their account. The match history table correctly distinguishes between wins, losses and games played as judge.
 
-## 4. Launch & Deployment
+## Launch & Deployment
 
 ### Run with npm
 ```bash
@@ -69,13 +70,19 @@ npm install
 npm run dev
 ```
 
-### Run with Docker
+### Run with Docker locally
 
 ```bash
 docker build -t sopra-client:local-test .
 docker run -p 3000:3000 sopra-client:local-test
 ```
-frontend automatically deployed on pushing into the main branch.
+
+### Run with docker remotely
+```bash
+docker pull sopragroup14/sopra-fs26-group-14-client:intel
+docker run -p 3000:3000 sopragroup14/sopra-fs26-group-14-client:intel
+```
+##### Frontend automatically deployed on pushing into the main branch.
 
 
 ---
@@ -88,6 +95,10 @@ frontend automatically deployed on pushing into the main branch.
 ### Login Page
 ![Login Page](public/readme/loginpage.png)
 *The login page where returning players can sign in to their account.*
+
+### Profile Page
+![Profile page](public/readme/profilepage.jpg)
+*the profile page includes a variety of information about a user, including some game statistics*
 
 ### Pre-Game Room
 ![Pre-Game Room](public/readme/pregameroom.jpg)
