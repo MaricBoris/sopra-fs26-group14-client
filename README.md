@@ -63,9 +63,20 @@ The Profile Page shows a user's match history, win rate, bio and account informa
 
 ## 4. Launch & Deployment
 
-### how to run
+### Run with npm
+```bash
+npm install
+npm run dev
+```
 
-Deploy the frontend 
+### Run with Docker
+
+```bash
+docker build -t sopra-client:local-test .
+docker run -p 3000:3000 sopra-client:local-test
+```
+frontend automatically deployed on pushing into the main branch.
+
 
 ---
 
