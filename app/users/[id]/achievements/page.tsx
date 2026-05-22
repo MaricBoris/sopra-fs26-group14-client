@@ -181,6 +181,7 @@ const AchievementsPage: React.FC = () => {
         >
           {allAchievements
             .filter((a) => a.name !== "SUDDEN_DEATH_SURVIVOR")
+            .filter((a) => a.name !== "CROWD_FAVORITE")
             .map((a) => { //for all a's in allAchievements, map it to this function value and make a new array from all the results
             const ua = unlocked.find((u) => u.achievement.name === a.name); //figure out, if the achievement is in the unlocked list; find the first element in the array unlocked for which u.achievement.name === a.name
             const isUnlocked = !!ua; //if object true, if undefined false
