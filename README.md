@@ -46,7 +46,7 @@ The core motivation of our game is to provide for a fun writing exercise that ha
 
 ## High-Level Components
 
-### Home Page [(page.tsx)](app/page.tsx)
+### Home Page [(link)](app/page.tsx)
 The Home page is the first thing you see when launching StoryWars. From here you can register a new account, log in, browse past stories via the Stories button, or jump straight into the lobby. The page features a rotating tagline on the browser tab and a description of the game concept.
 
 ### Pre-Game Room [(link)](app/rooms/[roomId]/page.tsx)
