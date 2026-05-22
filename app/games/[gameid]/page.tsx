@@ -949,7 +949,8 @@ return (
               flex: 1,
               overflowY: "auto",
               overflowX: "hidden",
-              padding: "clamp(10px, 2.4vw, 35px) 12px 0 20px",
+              padding: "0 12px 0 20px",
+              borderTop: "clamp(10px, 2.4vw, 35px) solid transparent",
               minHeight: 0,
             }}
           >
