@@ -130,7 +130,8 @@ const handleSubmit = async (player: 1 | 2, input: string): Promise<void> => {
     await apiService.post<Game>(`/games/${gameid}/input`,{ player: player, input: prettyinput },token);
  
     const quote = game?.writers[player - 1]?.quote;
-    if (quote && prettyinput.toLowerCase().includes(quote.toLowerCase())) {
+    const quoteNoPoint = quote?.trim().replace(/[.!?]+$/, "");
+    if (quoteNoPoint && prettyinput.toLowerCase().includes(quoteNoPoint.toLowerCase())) {
         if (player === 1) setQuoteUsedP1(true);
         else setQuoteUsedP2(true);
     }
@@ -288,8 +289,13 @@ const handleReduceTime = async (): Promise<void> => {
     return () => clearInterval(interval);
   }, [token, gameid, gameEnded]);
  
-const quoteIncorporatedP1 = !!(game?.writers[0]?.quote && wholeStoryText.toLowerCase().includes(game.writers[0].quote.toLowerCase()));
-const quoteIncorporatedP2 = !!(game?.writers[1]?.quote && wholeStoryText.toLowerCase().includes(game.writers[1].quote.toLowerCase()));
+const quote1 = game?.writers[0]?.quote?.trim().replace(/[.!?]+$/, ""); //any number of . ! ? but only at the end of the string
+const quote2 = game?.writers[1]?.quote?.trim().replace(/[.!?]+$/, "");
+
+const quoteIncorporatedP1 = !!(quote1 && wholeStoryText.toLowerCase().includes(quote1.toLowerCase()));
+
+const quoteIncorporatedP2 = !!(quote2 && wholeStoryText.toLowerCase().includes(quote2.toLowerCase()));
+
 const computeQuoteExpired = (playerIdx: 0 | 1): boolean => {
   const writer = game?.writers[playerIdx];
   if (!game || !writer?.quote) return false;
